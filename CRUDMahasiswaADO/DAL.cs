@@ -126,5 +126,19 @@ namespace CRUDMahasiswaADO
 
             cmd.ExecuteNonQuery();
         }
+
+        public void resetData()
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+
+            SqlCommand cmd1 = new SqlCommand("DELETE FROM mahasiswa", conn);
+            cmd1.ExecuteNonQuery();
+
+            SqlCommand cmd2 = new SqlCommand("INSERT INTO mahasiswa SELECT * FROM mahasiswa_backup", conn);
+            cmd2.ExecuteNonQuery();
+        }
     }
 }
