@@ -140,5 +140,16 @@ namespace CRUDMahasiswaADO
             SqlCommand cmd2 = new SqlCommand("INSERT INTO mahasiswa SELECT * FROM mahasiswa_backup", conn);
             cmd2.ExecuteNonQuery();
         }
+
+        public void testInject(string nim)
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+
+            SqlCommand cmd = new SqlCommand("UPDATE mahasiswa SET nama = 'HACKED' WHERE NIM = '" + nim + "'", conn);
+            cmd.ExecuteNonQuery();
+        }
     }
 }
