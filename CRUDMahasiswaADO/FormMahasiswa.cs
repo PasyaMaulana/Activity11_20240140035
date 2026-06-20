@@ -14,6 +14,7 @@ namespace CRUDMahasiswaADO
 {
     public partial class FormMahasiswa : Form
     {
+        DAL dbLogic = new DAL();
         private readonly SqlConnection conn;
         private readonly string connectionString = "Data Source=PASYA\\PASYA;Initial Catalog=DBAkademikADO;Integrated Security=True";
         private BindingSource bindingSource = new BindingSource();
