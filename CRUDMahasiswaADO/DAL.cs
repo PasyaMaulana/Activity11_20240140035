@@ -58,5 +58,38 @@ namespace CRUDMahasiswaADO
 
             return dtMahasiswa;
         }
+
+        public void InsertMhs(string nim, string nama, string alamat, string jenisKelamin, DateTime tanggalLahir, string kodeProdi, byte[] foto)
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+            SqlTransaction trans = conn.BeginTransaction();
+            try
+            {
+                SqlCommand command = new SqlCommand("sp_InsertMahasiswa", conn);
+                command.CommandType = CommandType.StoredProcedure;
+
+                command.Parameters.AddWithValue("@NIM", nim);
+                command.Parameters.AddWithValue("@Nama", nama);
+                command.Parameters.AddWithValue("@Alamat", alamat);
+                command.Parameters.AddWithValue("@TanggalLahir", tanggalLahir);
+                command.Parameters.AddWithValue("@JenisKelamin", jenisKelamin);
+                command.Parameters.AddWithValue("@KodeProdi", kodeProdi);
+                command.Parameters.AddWithValue("@Foto", foto);
+
+                command.ExecuteNonQuery();
+                trans.Commit();
+            }
+            catch (Exception ex)
+            {
+                trans.Rollback();
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
     }
 }
