@@ -64,15 +64,14 @@
             this.mahasiswaTableAdapter = new CRUDMahasiswaADO.DBAkademikADODataSetTableAdapters.MahasiswaTableAdapter();
             this.btnResetData = new System.Windows.Forms.Button();
             this.btnTestInjection = new System.Windows.Forms.Button();
-            this.lblTotal = new System.Windows.Forms.Label();
             this.btnRekapData = new System.Windows.Forms.Button();
             this.btnImpExcel = new System.Windows.Forms.Button();
             this.btnImpDb = new System.Windows.Forms.Button();
             this.fotoMhs = new System.Windows.Forms.PictureBox();
             this.lblCountMhs = new System.Windows.Forms.Label();
             this.btnUpload = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.btnReset = new System.Windows.Forms.Button();
+            this.btnLoad1 = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.btnCari = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dBAkademikADODataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -387,15 +386,6 @@
             this.btnTestInjection.UseVisualStyleBackColor = false;
             this.btnTestInjection.Click += new System.EventHandler(this.btnTestInjection_Click);
             // 
-            // lblTotal
-            // 
-            this.lblTotal.AutoSize = true;
-            this.lblTotal.Location = new System.Drawing.Point(672, 328);
-            this.lblTotal.Name = "lblTotal";
-            this.lblTotal.Size = new System.Drawing.Size(93, 13);
-            this.lblTotal.TabIndex = 22;
-            this.lblTotal.Text = "Total Mahasiswa: ";
-            // 
             // btnRekapData
             // 
             this.btnRekapData.Location = new System.Drawing.Point(668, 90);
@@ -453,23 +443,25 @@
             this.btnUpload.UseVisualStyleBackColor = true;
             this.btnUpload.Click += new System.EventHandler(this.btnUpload_Click);
             // 
-            // button4
+            // btnLoad1
             // 
-            this.button4.Location = new System.Drawing.Point(586, 192);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(97, 23);
-            this.button4.TabIndex = 30;
-            this.button4.Text = "Memuat Data";
-            this.button4.UseVisualStyleBackColor = true;
+            this.btnLoad1.Location = new System.Drawing.Point(586, 192);
+            this.btnLoad1.Name = "btnLoad1";
+            this.btnLoad1.Size = new System.Drawing.Size(97, 23);
+            this.btnLoad1.TabIndex = 30;
+            this.btnLoad1.Text = "Memuat Data";
+            this.btnLoad1.UseVisualStyleBackColor = true;
+            this.btnLoad1.Click += new System.EventHandler(this.btnLoad1_Click);
             // 
-            // btnReset
+            // btnRefresh
             // 
-            this.btnReset.Location = new System.Drawing.Point(586, 221);
-            this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(97, 41);
-            this.btnReset.TabIndex = 31;
-            this.btnReset.Text = "Memuat Ulang Data";
-            this.btnReset.UseVisualStyleBackColor = true;
+            this.btnRefresh.Location = new System.Drawing.Point(586, 221);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(97, 41);
+            this.btnRefresh.TabIndex = 31;
+            this.btnRefresh.Text = "Memuat Ulang Data";
+            this.btnRefresh.UseVisualStyleBackColor = true;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // btnCari
             // 
@@ -479,6 +471,7 @@
             this.btnCari.TabIndex = 32;
             this.btnCari.Text = "Cari";
             this.btnCari.UseVisualStyleBackColor = true;
+            this.btnCari.Click += new System.EventHandler(this.btnCari_Click);
             // 
             // FormMahasiswa
             // 
@@ -486,15 +479,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 574);
             this.Controls.Add(this.btnCari);
-            this.Controls.Add(this.btnReset);
-            this.Controls.Add(this.button4);
+            this.Controls.Add(this.btnRefresh);
+            this.Controls.Add(this.btnLoad1);
             this.Controls.Add(this.btnUpload);
             this.Controls.Add(this.lblCountMhs);
             this.Controls.Add(this.fotoMhs);
             this.Controls.Add(this.btnImpDb);
             this.Controls.Add(this.btnImpExcel);
             this.Controls.Add(this.btnRekapData);
-            this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.btnTestInjection);
             this.Controls.Add(this.btnResetData);
             this.Controls.Add(this.bindingNavigator1);
@@ -565,15 +557,14 @@
         private DBAkademikADODataSetTableAdapters.MahasiswaTableAdapter mahasiswaTableAdapter;
         private System.Windows.Forms.Button btnResetData;
         private System.Windows.Forms.Button btnTestInjection;
-        private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Button btnRekapData;
         private System.Windows.Forms.Button btnImpExcel;
         private System.Windows.Forms.Button btnImpDb;
         private System.Windows.Forms.PictureBox fotoMhs;
         private System.Windows.Forms.Label lblCountMhs;
         private System.Windows.Forms.Button btnUpload;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnLoad1;
+        private System.Windows.Forms.Button btnRefresh;
         private System.Windows.Forms.Button btnCari;
     }
 }

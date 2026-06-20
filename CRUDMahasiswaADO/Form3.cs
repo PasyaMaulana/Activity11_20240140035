@@ -79,7 +79,7 @@ namespace CRUDMahasiswaADO
                     foreach (DataRow row in dt.Rows)
                     {
                         string prodi = row["NamaProdi"].ToString();
-                        int jumlah = Convert.ToInt32((long)row["JmlMhs"]);
+                        int jumlah = Convert.ToInt32(row["JmlMhs"]);
                         s.Points.AddXY(prodi, jumlah);
                     }
 
@@ -96,7 +96,7 @@ namespace CRUDMahasiswaADO
                     foreach (DataRow row in dt.Rows)
                     {
                         string prodi = row["NamaProdi"].ToString();
-                        int jumlah = Convert.ToInt32((long)row["JmlMhs"]);
+                        int jumlah = Convert.ToInt32(row["JmlMhs"]);
                         s.Points.AddXY(prodi, jumlah);
                     }
 

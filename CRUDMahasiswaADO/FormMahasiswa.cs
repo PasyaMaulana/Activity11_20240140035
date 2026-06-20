@@ -70,7 +70,7 @@ namespace CRUDMahasiswaADO
                 btnDelete.Enabled = true;
                 btnCari.Enabled = true;
                 btnLoad.Enabled = true;
-                btnReset.Enabled = true;
+                btnRefresh.Enabled = true;
                 btnTestInjection.Enabled = true;
             }
             catch (Exception ex)
@@ -394,7 +394,7 @@ namespace CRUDMahasiswaADO
                             btnDelete.Enabled = false;
                             btnCari.Enabled = false;
                             btnLoad.Enabled = false;
-                            btnReset.Enabled = false;
+                            btnRefresh.Enabled = false;
                             btnTestInjection.Enabled = false;
                         }
                     }
@@ -464,6 +464,50 @@ namespace CRUDMahasiswaADO
                 SimpanLog("General Error :" + ex.Message);
                 MessageBox.Show("General Error :" + ex.Message);
             }
+        }
+
+        private void btnCari_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(txtNIM.Text))
+                {
+                    MessageBox.Show("Masukkan NIM terlebih dahulu");
+                    return;
+                }
+
+                DataTable dtCari = dbLogic.GetMhsByNIM(txtNIM.Text);
+
+                if (dtCari.Rows.Count > 0)
+                {
+                    bindingSource.DataSource = dtCari;
+                    dataGridView1.DataSource = bindingSource;
+                }
+                else
+                {
+                    MessageBox.Show("Data tidak ditemukan");
+                }
+            }
+            catch (SqlException ex)
+            {
+                SimpanLog(ex.Message);
+                MessageBox.Show("SQL Error : " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                SimpanLog(ex.Message);
+                MessageBox.Show("General Error : " + ex.Message);
+            }
+        }
+
+        private void btnLoad1_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadData();
         }
     }
 }

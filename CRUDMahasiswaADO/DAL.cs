@@ -60,7 +60,7 @@ namespace CRUDMahasiswaADO
             SqlCommand cmd = new SqlCommand("sp_CountMahasiswa", conn);
             cmd.CommandType = CommandType.StoredProcedure;
 
-            SqlParameter outputParam = new SqlParameter("@pCount", SqlDbType.Int);
+            SqlParameter outputParam = new SqlParameter("@TOTAL", SqlDbType.Int);
             outputParam.Direction = ParameterDirection.Output;
 
             cmd.Parameters.Add(outputParam);
@@ -99,21 +99,21 @@ namespace CRUDMahasiswaADO
             {
                 SqlCommand command = new SqlCommand("sp_InsertMahasiswa", conn);
                 command.CommandType = CommandType.StoredProcedure;
-
-                command.Parameters.AddWithValue("@NIM", nim);
-                command.Parameters.AddWithValue("@Nama", nama);
-                command.Parameters.AddWithValue("@Alamat", alamat);
-                command.Parameters.AddWithValue("@TanggalLahir", tanggalLahir);
-                command.Parameters.AddWithValue("@JenisKelamin", jenisKelamin);
-                command.Parameters.AddWithValue("@KodeProdi", kodeProdi);
-                command.Parameters.AddWithValue("@Foto", foto);
-
+                command.Transaction = trans;
+                command.Parameters.AddWithValue("@pNIM", nim);
+                command.Parameters.AddWithValue("@pNama", nama);
+                command.Parameters.AddWithValue("@pAlamat", alamat);
+                command.Parameters.AddWithValue("@pTanggalLahir", tanggalLahir);
+                command.Parameters.AddWithValue("@pJenisKelamin", jenisKelamin);
+                command.Parameters.AddWithValue("@pKodeProdi", kodeProdi);
+                command.Parameters.AddWithValue("@pFoto", (object)foto ?? DBNull.Value);
                 command.ExecuteNonQuery();
                 trans.Commit();
             }
             catch (Exception ex)
             {
                 trans.Rollback();
+                throw;
             }
             finally
             {
@@ -130,13 +130,13 @@ namespace CRUDMahasiswaADO
 
             SqlCommand command = new SqlCommand("sp_UpdateMahasiswa", conn);
 
-            command.Parameters.AddWithValue("@NIM", nim);
-            command.Parameters.AddWithValue("@Nama", nama);
-            command.Parameters.AddWithValue("@Alamat", alamat);
-            command.Parameters.AddWithValue("@JenisKelamin", jenisKelamin);
-            command.Parameters.AddWithValue("@TanggalLahir", tanggalLahir);
-            command.Parameters.AddWithValue("@KodeProdi", kodeProdi);
-            command.Parameters.AddWithValue("@Foto", foto);
+            command.Parameters.AddWithValue("@pNIM", nim);
+            command.Parameters.AddWithValue("@pNama", nama);
+            command.Parameters.AddWithValue("@pAlamat", alamat);
+            command.Parameters.AddWithValue("@pJenisKelamin", jenisKelamin);
+            command.Parameters.AddWithValue("@pTanggalLahir", tanggalLahir);
+            command.Parameters.AddWithValue("@pKodeProdi", kodeProdi);
+            command.Parameters.AddWithValue("@pFoto", foto);
 
             command.CommandType = CommandType.StoredProcedure;
 
@@ -191,7 +191,7 @@ namespace CRUDMahasiswaADO
             SqlCommand cmd = new SqlCommand("sp_GetMahasiswaByNIM", conn);
             cmd.CommandType = CommandType.StoredProcedure;
 
-            cmd.Parameters.AddWithValue("@NIM", nim);
+            cmd.Parameters.AddWithValue("@pNIM", nim);
             da = new SqlDataAdapter(cmd);
 
             dtMahasiswa = new DataTable();
@@ -221,7 +221,7 @@ namespace CRUDMahasiswaADO
                 conn.Open();
             }
 
-            SqlCommand cmd = new SqlCommand("select namaprodi from prodi", conn);
+            SqlCommand cmd = new SqlCommand("select NamaProdi from prodi", conn);
             cmd.CommandType = CommandType.Text;
             dtProdi = new DataTable();
             da = new SqlDataAdapter(cmd);
@@ -240,7 +240,7 @@ namespace CRUDMahasiswaADO
             SqlCommand cmd = new SqlCommand("sp_Report", conn);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@inProdi", prodi);
-            cmd.Parameters.AddWithValue("@inTglMasuk", tanggalMasuk.Year.ToString());
+            cmd.Parameters.AddWithValue("@inTglMsuk", tanggalMasuk.Year.ToString());
             da = new SqlDataAdapter(cmd);
 
             dtMahasiswa = new DataTable();
@@ -272,7 +272,7 @@ namespace CRUDMahasiswaADO
 
             SqlCommand cmd = new SqlCommand("sp_DashBoardByTahun", conn);
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@inTglMasuk", thMasuk.Year);
+            cmd.Parameters.AddWithValue("@inTglMSuk", thMasuk.Year);
             da = new SqlDataAdapter(cmd);
             dtMahasiswa = new DataTable();
             da.Fill(dtMahasiswa);
