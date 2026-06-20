@@ -91,5 +91,27 @@ namespace CRUDMahasiswaADO
                 conn.Close();
             }
         }
+
+        public void UpdateMhs(string nim, string nama, string alamat, string jenisKelamin, DateTime tanggalLahir, string kodeProdi, byte[] foto)
+        {
+            if (conn.State == ConnectionState.Closed)
+            {
+                conn.Open();
+            }
+
+            SqlCommand command = new SqlCommand("sp_UpdateMahasiswa", conn);
+
+            command.Parameters.AddWithValue("@NIM", nim);
+            command.Parameters.AddWithValue("@Nama", nama);
+            command.Parameters.AddWithValue("@Alamat", alamat);
+            command.Parameters.AddWithValue("@JenisKelamin", jenisKelamin);
+            command.Parameters.AddWithValue("@TanggalLahir", tanggalLahir);
+            command.Parameters.AddWithValue("@KodeProdi", kodeProdi);
+            command.Parameters.AddWithValue("@Foto", foto);
+
+            command.CommandType = CommandType.StoredProcedure;
+
+            command.ExecuteNonQuery();
+        }
     }
 }
