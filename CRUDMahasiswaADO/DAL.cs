@@ -11,17 +11,21 @@ namespace CRUDMahasiswaADO
 {
     internal class DAL
     {
-        static string connectionString = "Data Source=PASYA\\PASYA;Initial Catalog=DBAkademikADO;User ID=sa;Password=040707";
+        SqlConnection conn;
+        SqlDataAdapter da;
+        DataTable dtMahasiswa;
+        DataTable dtProdi;
+
+        public DAL()
+        {
+            conn = new SqlConnection(GetConnectionString());
+        }
+
         public string GetConnectionString()
         {
             string connectionString = $"Data Source={GetLocalIPAddress()};Initial Catalog=DBAkademikADO;User ID=sa;Password=040707";
             return connectionString;
         }
-
-        SqlConnection conn = new SqlConnection(connectionString);
-        SqlDataAdapter da;
-        DataTable dtMahasiswa;
-        DataTable dtProdi;
 
         public static string GetLocalIPAddress()
         {
