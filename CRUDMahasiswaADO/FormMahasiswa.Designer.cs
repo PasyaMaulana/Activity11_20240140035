@@ -66,18 +66,19 @@
             this.btnTestInjection = new System.Windows.Forms.Button();
             this.lblTotal = new System.Windows.Forms.Label();
             this.btnRekapData = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btnImpExcel = new System.Windows.Forms.Button();
+            this.btnImpDb = new System.Windows.Forms.Button();
+            this.fotoMhs = new System.Windows.Forms.PictureBox();
+            this.lblCountMhs = new System.Windows.Forms.Label();
+            this.btnUpload = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.btnCari = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dBAkademikADODataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).BeginInit();
             this.bindingNavigator1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fotoMhs)).BeginInit();
             this.SuspendLayout();
             // 
             // txtNama
@@ -405,49 +406,52 @@
             this.btnRekapData.UseVisualStyleBackColor = true;
             this.btnRekapData.Click += new System.EventHandler(this.btnRekapData_Click);
             // 
-            // button1
+            // btnImpExcel
             // 
-            this.button1.Location = new System.Drawing.Point(668, 122);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(106, 23);
-            this.button1.TabIndex = 25;
-            this.button1.Text = "Import from Excel";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnImpExcel.Location = new System.Drawing.Point(668, 122);
+            this.btnImpExcel.Name = "btnImpExcel";
+            this.btnImpExcel.Size = new System.Drawing.Size(106, 23);
+            this.btnImpExcel.TabIndex = 25;
+            this.btnImpExcel.Text = "Import from Excel";
+            this.btnImpExcel.UseVisualStyleBackColor = true;
+            this.btnImpExcel.Click += new System.EventHandler(this.btnImpExcel_Click);
             // 
-            // button2
+            // btnImpDb
             // 
-            this.button2.Location = new System.Drawing.Point(668, 151);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(106, 23);
-            this.button2.TabIndex = 26;
-            this.button2.Text = "Import to Database";
-            this.button2.UseVisualStyleBackColor = true;
+            this.btnImpDb.Location = new System.Drawing.Point(668, 151);
+            this.btnImpDb.Name = "btnImpDb";
+            this.btnImpDb.Size = new System.Drawing.Size(106, 23);
+            this.btnImpDb.TabIndex = 26;
+            this.btnImpDb.Text = "Import to Database";
+            this.btnImpDb.UseVisualStyleBackColor = true;
+            this.btnImpDb.Click += new System.EventHandler(this.btnImpDb_Click);
             // 
-            // pictureBox1
+            // fotoMhs
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(440, 192);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(140, 124);
-            this.pictureBox1.TabIndex = 27;
-            this.pictureBox1.TabStop = false;
+            this.fotoMhs.Location = new System.Drawing.Point(440, 192);
+            this.fotoMhs.Name = "fotoMhs";
+            this.fotoMhs.Size = new System.Drawing.Size(140, 124);
+            this.fotoMhs.TabIndex = 27;
+            this.fotoMhs.TabStop = false;
             // 
-            // label7
+            // lblCountMhs
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(56, 552);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(13, 13);
-            this.label7.TabIndex = 28;
-            this.label7.Text = "0";
+            this.lblCountMhs.AutoSize = true;
+            this.lblCountMhs.Location = new System.Drawing.Point(56, 552);
+            this.lblCountMhs.Name = "lblCountMhs";
+            this.lblCountMhs.Size = new System.Drawing.Size(13, 13);
+            this.lblCountMhs.TabIndex = 28;
+            this.lblCountMhs.Text = "0";
             // 
-            // button3
+            // btnUpload
             // 
-            this.button3.Location = new System.Drawing.Point(586, 293);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(97, 23);
-            this.button3.TabIndex = 29;
-            this.button3.Text = "Upload Gambar";
-            this.button3.UseVisualStyleBackColor = true;
+            this.btnUpload.Location = new System.Drawing.Point(586, 293);
+            this.btnUpload.Name = "btnUpload";
+            this.btnUpload.Size = new System.Drawing.Size(97, 23);
+            this.btnUpload.TabIndex = 29;
+            this.btnUpload.Text = "Upload Gambar";
+            this.btnUpload.UseVisualStyleBackColor = true;
+            this.btnUpload.Click += new System.EventHandler(this.btnUpload_Click);
             // 
             // button4
             // 
@@ -458,27 +462,37 @@
             this.button4.Text = "Memuat Data";
             this.button4.UseVisualStyleBackColor = true;
             // 
-            // button5
+            // btnReset
             // 
-            this.button5.Location = new System.Drawing.Point(586, 221);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(97, 41);
-            this.button5.TabIndex = 31;
-            this.button5.Text = "Memuat Ulang Data";
-            this.button5.UseVisualStyleBackColor = true;
+            this.btnReset.Location = new System.Drawing.Point(586, 221);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(97, 41);
+            this.btnReset.TabIndex = 31;
+            this.btnReset.Text = "Memuat Ulang Data";
+            this.btnReset.UseVisualStyleBackColor = true;
+            // 
+            // btnCari
+            // 
+            this.btnCari.Location = new System.Drawing.Point(359, 35);
+            this.btnCari.Name = "btnCari";
+            this.btnCari.Size = new System.Drawing.Size(75, 23);
+            this.btnCari.TabIndex = 32;
+            this.btnCari.Text = "Cari";
+            this.btnCari.UseVisualStyleBackColor = true;
             // 
             // FormMahasiswa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 574);
-            this.Controls.Add(this.button5);
+            this.Controls.Add(this.btnCari);
+            this.Controls.Add(this.btnReset);
             this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnUpload);
+            this.Controls.Add(this.lblCountMhs);
+            this.Controls.Add(this.fotoMhs);
+            this.Controls.Add(this.btnImpDb);
+            this.Controls.Add(this.btnImpExcel);
             this.Controls.Add(this.btnRekapData);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.btnTestInjection);
@@ -510,7 +524,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).EndInit();
             this.bindingNavigator1.ResumeLayout(false);
             this.bindingNavigator1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fotoMhs)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -553,13 +567,14 @@
         private System.Windows.Forms.Button btnTestInjection;
         private System.Windows.Forms.Label lblTotal;
         private System.Windows.Forms.Button btnRekapData;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btnImpExcel;
+        private System.Windows.Forms.Button btnImpDb;
+        private System.Windows.Forms.PictureBox fotoMhs;
+        private System.Windows.Forms.Label lblCountMhs;
+        private System.Windows.Forms.Button btnUpload;
         private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnCari;
     }
 }
 

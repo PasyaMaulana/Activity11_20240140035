@@ -13,6 +13,7 @@ namespace CRUDMahasiswaADO
 {
     public partial class FormTanggalMasuk : Form
     {
+        DAL dbLogic = new DAL();
         static string connectionString = @"Data Source=PASYA\PASYA;Initial Catalog=DBAkademikADO;User ID=sa;Password=040707";
 
         SqlConnection conn = new SqlConnection(connectionString);
@@ -34,22 +35,7 @@ namespace CRUDMahasiswaADO
 
             try
             {
-                if (conn.State == ConnectionState.Closed)
-                {
-                    conn.Open();
-                }
-
-                SqlCommand cmd = new SqlCommand("sp_Report", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@inProdi", prodi);
-                cmd.Parameters.AddWithValue("@inTglMsuk", tglmasuk.Year);
-
-                da = new SqlDataAdapter(cmd);
-
-                dtMahasiswa = new DataTable();
-                da.Fill(dtMahasiswa);
-
-                conn.Close();
+                DataTable dtMahasiswa = dbLogic.getDataRekap(prodi, tglmasuk);
 
                 rekapMahasiswa.SetDataSource(dtMahasiswa);
                 crystalReportViewer1.ReportSource = rekapMahasiswa;
@@ -60,7 +46,6 @@ namespace CRUDMahasiswaADO
                 //simpanLog(ex.Message);
                 MessageBox.Show("Gagal load data: " + ex.Message);
             }
-
         }
 
         private void crystalReportViewer1_Load(object sender, EventArgs e)
