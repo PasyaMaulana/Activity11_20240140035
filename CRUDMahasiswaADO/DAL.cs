@@ -23,7 +23,7 @@ namespace CRUDMahasiswaADO
 
         public string GetConnectionString()
         {
-            string connectionString = $"Data Source={GetLocalIPAddress()};Initial Catalog=DBAkademikADO;User ID=sa;Password=040707";
+            string connectionString = $"Data Source={GetLocalIPAddress()}\\PASYA;Initial Catalog=DBAkademikADO;User ID=sa;Password=040707";
             return connectionString;
         }
 
